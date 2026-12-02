@@ -197,6 +197,18 @@ main{padding-block:1.4rem 2.5rem}
 .figside .plate{position:sticky;top:var(--hh,9rem)}
 @media(max-width:640px){.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}.tab{flex:none}}
 @media(max-width:900px){.figside{grid-template-columns:minmax(0,1fr)}.figside .plate{position:static;max-width:20rem}}
+
+/* capçalera que s'amaga en baixar i torna en pujar */
+header{transition:transform .32s var(--ease),box-shadow .32s}
+header.hid{transform:translateY(calc(-100% - 8px));box-shadow:none}
+.bank,.figside .plate{transition:top .32s var(--ease)}
+.peek{position:fixed;top:max(.6rem,env(safe-area-inset-top,0px));right:max(1rem,env(safe-area-inset-right,0px));z-index:25;display:flex;align-items:center;gap:.6rem;border:0;border-radius:999px;padding:.35rem .5rem .35rem 1rem;background:var(--cover);color:var(--cover-ink);
+  box-shadow:inset 0 0 0 2px var(--foil),0 10px 22px -10px rgb(0 0 0/.8);font-family:var(--display);font-weight:900;font-size:1.25rem;opacity:0;transform:translateY(-140%);pointer-events:none;transition:opacity .25s,transform .32s var(--ease)}
+.peek b{font-variant-numeric:tabular-nums;color:var(--foil)}
+.peek i{font-style:normal;display:grid;place-items:center;width:2.4rem;height:2.4rem;border-radius:50%;background:var(--foil);color:var(--ink)}
+.peek svg{width:1.2rem;height:1.2rem;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+.hid~.peek,.peek.on{opacity:1;transform:none;pointer-events:auto}
+@media print{.peek{display:none!important}}
 </style>
 </head>
 <body>
@@ -214,6 +226,7 @@ main{padding-block:1.4rem 2.5rem}
   </div>
   <div class="tabs" role="tablist" id="tabs"></div>
 </div></header>
+<button class="peek" id="peek" aria-label="Mostra el menú"><span id="pk">Ex. 1 · <b>0/10</b></span><i><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></svg></i></button>
 <main class="wrap"><div class="sheet" id="main"></div></main>
 
 <script>
@@ -299,6 +312,7 @@ function totals(){
     if(t){t.querySelector("span").textContent=fmt(sc)+" / "+fmt(e.max);t.classList.toggle("full",sc>=e.max-1e-6)}
     const p=document.getElementById("pt"+e.id);if(p)p.innerHTML=fmt(sc)+" <small>/ "+fmt(e.max)+"</small>";
     const b=document.getElementById("bar"+e.id);if(b)b.style.width=Math.min(100,sc/e.max*100)+"%"});
+  const pk=document.getElementById("pk");if(pk)pk.innerHTML=(S.cur<EX.length?"Ex. "+EX[S.cur].id:"Nota")+" · <b>"+fmt(s.tot)+"/10</b>";
   save();
 }
 function tabs(){
@@ -358,7 +372,13 @@ function render(){
   m.innerHTML=(S.cur>=EX.length?final():head(EX[S.cur])+body(EX[S.cur]))+nav();
   totals();setHH();
 }
-function setHH(){const h=document.querySelector("header");if(h)document.documentElement.style.setProperty("--hh",(h.offsetHeight+8)+"px")}
+function setHH(){const h=document.querySelector("header");if(h)document.documentElement.style.setProperty("--hh",(h.classList.contains("hid")?8:h.offsetHeight+8)+"px")}
+const hdr=document.querySelector("header");let lastY=window.scrollY;
+function hideHeader(v){if(!hdr||hdr.classList.contains("hid")===v)return;hdr.classList.toggle("hid",v);document.getElementById("peek").classList.toggle("on",v);setHH()}
+window.addEventListener("scroll",()=>{const y=window.scrollY,dy=y-lastY;
+  if(getComputedStyle(hdr).position!=="sticky"){lastY=y;return}
+  if(y<140)hideHeader(false);else if(dy>6)hideHeader(true);else if(dy<-14)hideHeader(false);
+  if(Math.abs(dy)>6||y<140)lastY=y},{passive:true});
 function solve(e){
   if(e.kind==="fig"){const p=plate(e);const a=A(e.id);p.key.forEach((k,i)=>a[p.id+":"+i]=k);return}
   const a=S.a[e.id]={};
@@ -375,8 +395,9 @@ function clear(e){
 let armedReset=false;
 document.addEventListener("click",ev=>{
   const b=ev.target.closest("button");if(!b||b.disabled)return;const d=b.dataset;const e=EX[S.cur];
+  if(b.id==="peek"){hideHeader(false);return}
   if(b.id==="fin"){S.cur=EX.length;S.sel=null;render();window.scrollTo({top:0});return}
-  if(d.go!=null){S.cur=+d.go;S.sel=null;render();window.scrollTo({top:0});return}
+  if(d.go!=null){S.cur=+d.go;S.sel=null;render();window.scrollTo({top:0});hideHeader(false);return}
   if(d.print){window.print();return}
   if(d.fs){toggleFS();return}
   if(d.reset){if(!armedReset){armedReset=true;b.textContent="Segur? Toca de nou";setTimeout(()=>{armedReset=false;if(b.isConnected)b.textContent="Nou intent"},3000);return}
