@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repàs · El sistema limfàtic · MO1 AP-3L</title>
+<meta name="description" content="Repàs interactiu del sistema limfàtic (fins als grups ganglionars) per a la pissarra digital i per a l'alumnat: test, conceptes, làmines numerades i casos.">
+<meta name="theme-color" content="#22194d">
+<link rel="preload" as="font" type="font/woff2" href="./fonts/big-shoulders-display-latin-900-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/atkinson-hyperlegible-latin-400-normal.woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><ellipse cx='16' cy='17' rx='11' ry='9' fill='%23fffdf8' stroke='%2322194d' stroke-width='2.5'/><circle cx='12' cy='16' r='2.5' fill='%237a55c9'/><circle cx='20' cy='16' r='2.5' fill='%237a55c9'/><circle cx='16' cy='21' r='2.5' fill='%237a55c9'/></svg>">
+<style>
+@font-face{font-family:'Big Shoulders Display';font-weight:900;font-display:swap;src:url('./fonts/big-shoulders-display-latin-900-normal.woff2') format('woff2')}
+@font-face{font-family:'Big Shoulders Display';font-weight:800;font-display:swap;src:url('./fonts/big-shoulders-display-latin-800-normal.woff2') format('woff2')}
+@font-face{font-family:'Atkinson Hyperlegible';font-weight:400;font-display:swap;src:url('./fonts/atkinson-hyperlegible-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Atkinson Hyperlegible';font-weight:700;font-display:swap;src:url('./fonts/atkinson-hyperlegible-latin-700-normal.woff2') format('woff2')}
+:root{
+  --cover:#22194d;--cover-2:#2f2466;--cover-3:#3d3080;--cover-ink:#f4f1ff;--cover-muted:#c4bbef;
+  --page:#f2b42c;--page-dot:#e2a015;--paper:#fffdf8;
+  --ink:#1b1533;--ink-2:#4b4470;--line:#d8d2ee;
+  --foil:#ffd86b;--foil-deep:#b88a00;
+  --ok:#138a52;--ok-soft:#d8f3e5;--err:#c81e3a;--err-soft:#fde1e5;
+  --sys:#0b7a83;--sys-soft:#dff1f2;
+  --r-m:14px;--r-l:22px;
+  --display:'Big Shoulders Display','Arial Narrow',sans-serif;
+  --text:'Atkinson Hyperlegible',system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+  color-scheme:light;
+}
+[hidden]{display:none!important}
+*{box-sizing:border-box;min-width:0}
+html{font-size:clamp(15px,.55vw + 8px,21px);touch-action:manipulation}
+body{margin:0;font-family:var(--text);font-size:1rem;line-height:1.45;color:var(--ink);overflow-x:clip;
+  background:radial-gradient(circle at 1px 1px,var(--page-dot) 1.4px,transparent 1.6px) 0 0/14px 14px,var(--page);min-height:100vh;
+  -webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:var(--display);font-weight:900;line-height:1;margin:0;letter-spacing:.005em;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--foil-deep);outline-offset:3px;border-radius:6px}
+.wrap{padding-left:max(2.5vw,16px,env(safe-area-inset-left,0px));padding-right:max(2.5vw,16px,env(safe-area-inset-right,0px))}
+
+/* capçalera: coberta indigo */
+header{position:sticky;top:0;z-index:20;background:var(--cover);color:var(--cover-ink);border-bottom:3px solid var(--cover-3);box-shadow:0 10px 24px -14px rgb(0 0 0/.7)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem;align-items:center;padding-block:.7rem .5rem}
+.brand{display:flex;gap:.8rem;align-items:center}
+.brand svg{width:2.6rem;height:2.6rem;flex:none}
+.brand h1{font-size:clamp(1.7rem,2.6vw,2.6rem)}
+.brand p{margin:.15rem 0 0;color:var(--cover-muted);font-size:.85rem}
+.brand a{color:var(--foil);font-weight:700}
+.score{display:flex;align-items:stretch;gap:.6rem}
+.dose{display:flex;align-items:center;gap:.7rem;background:var(--paper);color:var(--ink);border-radius:var(--r-m);padding:.3rem .9rem .3rem .5rem;box-shadow:inset 0 0 0 3px var(--foil),inset 0 0 0 5px #fff}
+.dose .n{font-family:var(--display);font-weight:900;font-size:clamp(2.4rem,3.6vw,3.6rem);line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dose .n small{font-size:.45em;color:var(--ink-2)}
+.dose .k{font-size:.8rem;line-height:1.3;display:flex;flex-direction:column;white-space:nowrap}
+.dose .k b{font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:3rem;padding:.45em 1.2em;border:0;border-radius:var(--r-m);
+  font-family:var(--display);font-weight:900;font-size:1.3rem;letter-spacing:.02em;background:var(--foil);color:var(--ink);
+  box-shadow:0 10px 20px -10px rgb(0 0 0/.7);transition:transform .12s var(--ease),background .15s}
+.btn:hover{background:#ffe28a}
+.btn:active{transform:translateY(2px) scale(.98)}
+.btn.ghost{background:transparent;box-shadow:inset 0 0 0 2px currentColor}
+.btn.ghost:hover{background:rgb(0 0 0/.05)}
+.btn.ink{background:var(--cover);color:var(--cover-ink)}
+.btn.ink:hover{background:var(--cover-2)}
+.btn:disabled{opacity:.35;cursor:default}
+.finish{align-self:center}
+.fs{align-self:center;min-width:3rem;padding:.45em .8em;background:var(--cover-2);color:var(--cover-ink);box-shadow:inset 0 0 0 2px var(--cover-muted)}
+.fs:hover{background:var(--cover-3)}
+.fs svg{width:1.3em;height:1.3em;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.fs .off{display:none}.is-fs .fs .on{display:none}.is-fs .fs .off{display:block}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin:0;padding:0;list-style:none}
+.tab{border:0;border-radius:12px 12px 0 0;background:var(--cover-2);color:var(--cover-ink);padding:.4rem .8rem .35rem;min-height:3.1rem;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left}
+.tab b{font-family:var(--display);font-weight:900;font-size:1.2rem;line-height:1}
+.tab span{font-size:.78rem;color:var(--cover-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tab.full span{color:var(--foil)}
+.tab[aria-selected=true]{background:var(--page);color:var(--ink)}
+.tab[aria-selected=true] span{color:var(--ink-2)}
+
+/* full de paper */
+main{padding-block:1.4rem 2.5rem}
+.sheet{background:var(--paper);border-radius:var(--r-l);padding:clamp(1rem,2vw,1.8rem);box-shadow:0 0 0 3px #fff,0 18px 34px -16px rgb(0 0 0/.6);max-width:1500px;margin:0 auto}
+.exh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem;align-items:start;border-bottom:3px dashed var(--line);padding-bottom:.9rem;margin-bottom:1.1rem}
+.exh .tag{display:inline-grid;place-items:center;width:3rem;height:3rem;border-radius:50%;background:var(--cover);color:var(--foil);font-family:var(--display);font-weight:900;font-size:1.7rem;margin-right:.6rem;vertical-align:middle}
+.exh h2{font-size:clamp(2rem,3vw,3rem);display:flex;align-items:center}
+.exh p{margin:.5rem 0 0;color:var(--ink-2)}
+.tools{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.8rem}
+.tools .btn{font-size:1.1rem;min-height:2.8rem}
+.pts{font-family:var(--display);font-weight:900;font-size:clamp(2.4rem,3.4vw,3.4rem);line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+.pts small{font-size:.45em;color:var(--ink-2)}
+.bar{height:.6rem;border-radius:9px;background:var(--line);overflow:hidden;margin-top:.5rem;width:10rem;margin-left:auto}
+.bar i{display:block;height:100%;background:var(--ok);transition:width .3s var(--ease)}
+
+.ok{background:var(--ok)!important;color:#fff!important;box-shadow:none!important}
+.ko{background:var(--err-soft)!important;color:var(--err)!important;box-shadow:inset 0 0 0 3px var(--err)!important}
+.hint{box-shadow:inset 0 0 0 3px var(--ok)!important}
+
+.q{border-radius:var(--r-m);background:#fff;box-shadow:inset 0 0 0 2px var(--line);padding:.9rem 1rem;margin-bottom:.7rem}
+.q .t{font-weight:700;margin-bottom:.6rem;font-size:1.1rem}
+.q .t u{text-underline-offset:5px;text-decoration-thickness:2px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:.5rem}
+.opt{border:0;border-radius:12px;background:var(--paper);box-shadow:inset 0 0 0 2px var(--line);padding:.7rem .9rem;text-align:left;min-height:3.2rem;font-size:1.05rem}
+.opt:hover{box-shadow:inset 0 0 0 2px var(--cover-3)}
+.opt b{font-family:var(--display);font-size:1.25rem;margin-right:.3rem}
+.cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+.vf{display:grid;grid-template-columns:2rem minmax(0,1fr) auto;gap:.7rem;align-items:center;border-radius:var(--r-m);background:#fff;box-shadow:inset 0 0 0 2px var(--line);padding:.6rem .8rem}
+.lt{font-family:var(--display);font-weight:900;font-size:1.5rem}
+.vf .bb{display:flex;gap:.4rem}
+.vf .bb button{width:4rem;height:3.3rem;border:0;border-radius:12px;background:var(--paper);box-shadow:inset 0 0 0 2px var(--line);font-family:var(--display);font-weight:900;font-size:1.6rem}
+
+.bank{position:sticky;top:var(--hh,9rem);z-index:10;background:var(--cover);border-radius:var(--r-m);padding:.7rem .8rem .8rem;margin-bottom:1rem;box-shadow:0 12px 22px -14px rgb(0 0 0/.8)}
+.bank .h{font-size:.85rem;color:var(--cover-muted);margin-bottom:.5rem}
+.chips{display:flex;flex-wrap:wrap;gap:.55rem}
+.chip{position:relative;display:inline-flex;align-items:center;gap:.5rem;min-height:3.2rem;padding:.5rem 1rem .5rem .75rem;border:0;border-radius:12px;background:var(--paper);color:var(--ink);
+  font-family:var(--display);font-weight:900;font-size:1.35rem;line-height:1.02;text-align:left;box-shadow:inset 0 0 0 3px var(--sys),inset 0 0 0 5px #fff,0 6px 14px -6px rgb(0 0 0/.7);transition:transform .18s var(--ease)}
+.chip::before{content:'';flex:none;width:.7rem;height:.7rem;border-radius:50%;background:var(--sys);box-shadow:0 0 0 2.5px #fff,0 0 0 4px var(--sys)}
+.chip:nth-child(3n+1){rotate:-1deg}.chip:nth-child(3n+2){rotate:.8deg}
+.chip.sel{rotate:0deg;transform:translateY(-4px) scale(1.05);background:#fff6d6;box-shadow:inset 0 0 0 4px var(--foil-deep),inset 0 0 0 6px #fff,0 10px 20px -8px rgb(0 0 0/.8)}
+.chip.used{opacity:.25}
+.row{display:grid;grid-template-columns:2rem minmax(0,1fr) minmax(10em,15em);gap:.7rem;align-items:center;border-radius:var(--r-m);background:#fff;box-shadow:inset 0 0 0 2px var(--line);padding:.5rem .8rem;margin-bottom:.45rem}
+.slot{min-height:3.2rem;width:100%;border:3px dashed #a79fc9;border-radius:12px;background:#f7f5ff;padding:.3rem .7rem;font-family:var(--display);font-weight:900;font-size:1.3rem;color:var(--ink-2)}
+.slot.armed{border-color:var(--foil-deep);background:#fff6d6}
+.slot.fill{border-style:solid;color:var(--ink)}
+.rel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:1.2rem}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) 5.5rem;gap:.6rem;align-items:center;margin-bottom:.45rem;border-radius:var(--r-m);background:#fff;box-shadow:inset 0 0 0 2px var(--line);padding:.35rem .4rem .35rem .9rem}
+.prow b{font-size:1.1rem}
+.desc{display:flex;flex-direction:column;gap:.45rem}
+.dchip{border:0;border-radius:12px;background:var(--paper);padding:.55rem .8rem;text-align:left;min-height:3rem;box-shadow:inset 0 0 0 3px var(--sys),inset 0 0 0 5px #fff;font-size:1.02rem}
+.dchip b{font-family:var(--display);font-size:1.35rem;margin-right:.4rem;color:var(--sys)}
+.dchip.sel{background:#fff6d6;box-shadow:inset 0 0 0 4px var(--foil-deep),inset 0 0 0 6px #fff}
+.dchip.used{opacity:.3}
+.figx{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:1.2rem;align-items:start}
+.plate{border-radius:var(--r-m);background:#fff;padding:.6rem;box-shadow:inset 0 0 0 3px var(--cover),inset 0 0 0 6px #fff,0 10px 24px -14px rgb(0 0 0/.6)}
+.plate img{width:100%;height:auto;display:block;border-radius:8px}
+.lab{display:grid;grid-template-columns:2.6rem minmax(0,1fr);gap:.5rem;align-items:center;margin-bottom:.4rem}
+.lab .num{width:2.4rem;height:2.4rem;border-radius:50%;background:var(--cover);color:#fff;display:grid;place-items:center;font-family:var(--display);font-weight:900;font-size:1.35rem}
+.sense{display:grid;grid-template-columns:minmax(9em,13em) minmax(0,1fr);gap:.7rem;align-items:center;border-radius:var(--r-m);background:#fff;box-shadow:inset 0 0 0 2px var(--line);padding:.5rem .8rem;margin-bottom:.45rem}
+.sense > b{font-size:1.1rem}
+.sense .bb{display:flex;flex-wrap:wrap;gap:.4rem}
+.sense .bb button{border:0;border-radius:12px;background:var(--paper);box-shadow:inset 0 0 0 2px var(--line);padding:.45rem .9rem;min-height:3rem;font-weight:700}
+.case{background:var(--sys-soft);border-radius:var(--r-m);border-left:10px solid var(--sys);padding:1rem 1.2rem;margin-bottom:1rem;font-size:1.15rem}
+.open{border-radius:var(--r-m);background:#fff;box-shadow:inset 0 0 0 2px var(--line);padding:.9rem 1rem;margin-bottom:.7rem}
+.open .t{font-weight:700;font-size:1.1rem}
+.ans{margin-top:.7rem;background:var(--ok-soft);border-radius:12px;border-left:8px solid var(--ok);padding:.7rem .9rem}
+.ans ul{margin:0;padding-left:1.1em}
+.foot{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-top:.7rem}
+.foot .btn{font-size:1.15rem;min-height:2.9rem}
+.mark{display:flex;gap:.3rem;flex-wrap:wrap;align-items:center}
+.mark span{font-size:.85rem;color:var(--ink-2);margin-right:.2rem}
+.mark button{border:0;border-radius:10px;background:var(--paper);box-shadow:inset 0 0 0 2px var(--line);min-width:3.6rem;min-height:2.9rem;font-family:var(--display);font-weight:900;font-size:1.2rem;font-variant-numeric:tabular-nums}
+.mark button.on{background:var(--cover);color:var(--foil);box-shadow:none}
+.nav{display:flex;justify-content:space-between;gap:.7rem;margin-top:1.2rem}
+
+/* resultat final */
+.final{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:1.6rem;align-items:start}
+.medal{background:var(--cover);color:var(--cover-ink);border-radius:var(--r-l);padding:1.4rem;text-align:center;box-shadow:inset 0 0 0 4px var(--foil),inset 0 0 0 7px var(--cover)}
+.medal .big{font-family:var(--display);font-weight:900;font-size:clamp(6rem,12vw,10rem);line-height:.9;color:var(--foil);font-variant-numeric:tabular-nums}
+.medal .big small{font-size:.3em;color:var(--cover-muted)}
+.medal .q{background:transparent;box-shadow:none;padding:0;margin:.4rem 0 0;font-family:var(--display);font-weight:900;font-size:2.4rem;color:#fff}
+.medal p{color:var(--cover-muted);margin-top:.4rem}
+.ring{width:min(15rem,70%);margin:.8rem auto 0;display:block}
+.brk{display:flex;flex-direction:column;gap:.45rem}
+.br{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 6.2em;gap:.7rem;align-items:center}
+.br .nm{font-weight:700;overflow-wrap:anywhere}
+.br .tr{height:1.1rem;border-radius:9px;background:var(--line);overflow:hidden}
+.br .tr i{display:block;height:100%;background:var(--sys)}
+.br .tr i.hand{background:var(--foil-deep)}
+.br .v{text-align:right;font-family:var(--display);font-weight:900;font-size:1.25rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+.warn{background:#fff6d6;border-radius:12px;border-left:8px solid var(--foil-deep);padding:.6rem .8rem;margin-top:1rem}
+.review{margin-top:1.2rem}
+.review h3{font-size:1.6rem;margin-bottom:.5rem}
+.review ul{margin:0;padding-left:1.1em;columns:2 16em;column-gap:2em}
+.review li{break-inside:avoid;margin-bottom:.25rem}
+.muted{color:var(--ink-2);font-size:.9rem}
+@media(max-width:900px){.rel,.figx,.final{grid-template-columns:minmax(0,1fr)}.cols2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.fs .fsl{display:none}header{position:static}.top{grid-template-columns:minmax(0,1fr)}.score{flex-wrap:wrap}.bank{position:static}
+  .row{grid-template-columns:2rem minmax(0,1fr)}.row .slot{grid-column:2}.sense{grid-template-columns:minmax(0,1fr)}
+  .vf{grid-template-columns:2rem minmax(0,1fr)}.vf .bb{grid-column:2}.exh{grid-template-columns:minmax(0,1fr)}.pts{text-align:left}.bar{margin-left:0}
+  .br{grid-template-columns:minmax(0,1fr) 5.5em}.br .tr{grid-column:1/-1;grid-row:2}}
+@media print{header,.nav,.tools,.no-print{display:none!important}body{background:#fff}.sheet{box-shadow:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* afegits: repàs del sistema limfàtic */
+.qimg{margin:-.1rem 0 .7rem;max-width:26rem}
+.qimg img{width:100%;height:auto;display:block;border-radius:10px;box-shadow:inset 0 0 0 2px var(--line)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:.6rem;margin-bottom:.6rem}
+.step{display:grid;grid-template-columns:2.6rem minmax(0,1fr);gap:.5rem;align-items:center;border-radius:var(--r-m);background:#fff;box-shadow:inset 0 0 0 2px var(--line);padding:.45rem .6rem}
+.step .num,.lab .num{width:2.4rem;height:2.4rem;border-radius:50%;background:var(--cover);color:#fff;display:grid;place-items:center;font-family:var(--display);font-weight:900;font-size:1.35rem}
+.plates{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.9rem}
+.pl{border:0;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 2px var(--line);padding:.45rem .8rem;min-height:3.1rem;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left}
+.pl b{font-family:var(--display);font-weight:900;font-size:1.2rem;line-height:1}
+.pl span{font-size:.78rem;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.pl.on{background:var(--cover);color:var(--cover-ink);box-shadow:inset 0 0 0 3px var(--foil)}
+.pl.on span{color:var(--cover-muted)}
+.pl.full:not(.on){box-shadow:inset 0 0 0 3px var(--ok)}
+.pl.full span{color:var(--ok)}.pl.on.full span{color:var(--foil)}
+.figx .lab .slot{font-size:1.15rem}
+.figside{display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr);gap:1.2rem;align-items:start}
+.figside .plate{position:sticky;top:var(--hh,9rem)}
+@media(max-width:640px){.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}.tab{flex:none}}
+@media(max-width:900px){.figside{grid-template-columns:minmax(0,1fr)}.figside .plate{position:static;max-width:20rem}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c-1 4-4 5-4 9" fill="none" stroke="#7fd39b" stroke-width="2.2" stroke-linecap="round"/><path d="M16 3c1 4 4 5 4 9" fill="none" stroke="#7fd39b" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="16" cy="18" rx="9.5" ry="8" fill="#fffdf8" stroke="#ffd86b" stroke-width="2.4"/><circle cx="12.5" cy="16.5" r="2.2" fill="#9b7fe0"/><circle cx="19.5" cy="16.5" r="2.2" fill="#9b7fe0"/><circle cx="16" cy="21" r="2.2" fill="#9b7fe0"/><path d="M16 26v4" stroke="#7fd39b" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <div><h1>Repàs · El sistema limfàtic</h1><p>MO1 Anatomia humana · AP-3L · De la limfa als grups ganglionars · Toca un terme i després la casella</p></div>
+    </div>
+    <div class="score">
+      <div class="dose" aria-live="polite"><div class="n" id="tot">0<small>/10</small></div><div class="k"><b id="hits">0 encerts</b><span id="miss">0 errors</span></div></div>
+      <button class="btn fs" id="fs" data-fs="1" aria-label="Pantalla completa" title="Pantalla completa"><svg class="on" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg class="off" viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg><span class="fsl">Pantalla completa</span></button>
+      <button class="btn finish" id="fin">Acaba</button>
+    </div>
+  </div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+</div></header>
+<main class="wrap"><div class="sheet" id="main"></div></main>
+
+<script>
+{
+const L="abcdefghij";
+const EX=[
+ {id:1,name:"Test",tab:"Test",max:1.2,kind:"test",note:"Toca l'opció correcta. Cada encert suma; els errors no resten.",
+  qs:[["Cada dia es filtren uns 20 L de líquid cap als teixits i se'n reabsorbeixen 17 L directament. Quants litres ha de recuperar el sistema limfàtic?",["1 L","3 L","17 L","20 L"],1],
+   ["Quina d'aquestes funcions NO és pròpia del sistema limfàtic?",["Drenar l'excés de líquid intersticial.","Transportar els greixos absorbits a l'intestí.","Defensa immunitària.","Bombar la sang cap a les artèries."],3],
+   ["Com s'anomena la limfa lletosa, rica en greixos, que prové de l'intestí prim?",["Plasma.","Quil.","Sèu.","Bilis."],1],
+   ["El sistema limfàtic no té cor. Què manté el flux de la limfa?",["Només la gravetat.","La contracció dels músculs esquelètics, les pulsacions de les artèries i les vàlvules.","Els ronyons.","La pressió de l'aire dels pulmons."],1],
+   ["Per on entra i per on surt la limfa d'un gangli?",["Entra pels vasos aferents i surt pel vas eferent, a l'hili.","Entra per l'hili i surt pels vasos aferents.","Entra per l'artèria i surt per la vena.","Entra i surt pel mateix vas."],0],
+   ["On s'origina el conducte toràcic?",["A l'angle venós esquerre.","Al tim.","A la cisterna del quil, davant de L1–L2.","Als ganglis cervicals."],2],
+   ["Per on travessa el diafragma el conducte toràcic?",["Pel hiat esofàgic.","Pel forat de la vena cava.","Pel hiat aòrtic (T12), entre l'aorta i la v. àzigos.","No el travessa: neix al tòrax."],2],
+   ["On torna a la sang la limfa del conducte toràcic?",["A la vena porta.","A la vena cava inferior.","A l'angle venós esquerre (v. jugular interna + v. subclàvia).","Directament a l'aurícula dreta."],2]]},
+ {id:2,name:"Vertader o fals",tab:"V o F",max:.5,kind:"vf",note:"Toca V o F. Encert suma · error resta · en blanc 0.",
+  qs:[["Els capil·lars limfàtics comencen en fons de sac entre les cèl·lules.","V"],["La limfa circula en totes dues direccions perquè els vasos no tenen vàlvules.","F"],["El conducte limfàtic dret drena aproximadament ¾ del cos.","F"],["La limfa de la cama esquerra arriba al conducte toràcic.","V"],["Un gangli té molts vasos aferents i un o dos vasos eferents.","V"],["El còrtex extern del gangli té fol·licles rics en limfòcits B.","V"],["Els troncs lumbars recullen la limfa dels membres inferiors i de la pelvis.","V"],["La cisterna del quil es troba al coll, a nivell de C7.","F"],["Els ganglis mediastínics es poden palpar a l'exploració.","F"],["Els ganglis inguinals superficials formen un grup horitzontal i un de vertical.","V"]]},
+ {id:3,name:"Identifica el concepte",tab:"Conceptes",max:1,kind:"match",note:"Toca un terme del banc i després la casella de la definició. Sobren dos termes.",
+  bank:["angle venós","capil·lar limfàtic","cisterna del quil","conducte limfàtic dret","conducte toràcic","gangli sentinella","hili","limfa","limfangió","quil","vas aferent","vas eferent"],
+  qs:[["Líquid transparent que es forma quan el líquid intersticial entra als capil·lars limfàtics.","limfa"],["Limfa lletosa i rica en greixos que prové de l'intestí prim.","quil"],["Vas que comença en fons de sac i té microvàlvules entre les cèl·lules endotelials.","capil·lar limfàtic"],["Segment contràctil d'un vas col·lector, entre dues vàlvules.","limfangió"],["Vas que porta la limfa cap a dins del gangli.","vas aferent"],["Zona del gangli per on surt el vas eferent i entren els vasos sanguinis.","hili"],["Dilatació en forma de sac, davant de L1–L2, on comença el conducte toràcic.","cisterna del quil"],["Unió de la v. jugular interna i la v. subclàvia, on la limfa torna a la sang.","angle venós"],["Primer gangli que rep la limfa d'un tumor.","gangli sentinella"],["Vas limfàtic més gran del cos (38–45 cm) que drena ¾ del cos.","conducte toràcic"]]},
+ {id:4,name:"Ordena el recorregut",tab:"Ordena",max:.7,kind:"order",note:"Ordena el camí de la limfa, des dels teixits fins a la sang. Toca un terme i després el número. Sobra un terme.",
+  bank:["Angles venosos","Capil·lars limfàtics","Conductes terminals","Ganglis limfàtics","Precol·lectors","Troncs limfàtics","Vasos col·lectors","Vena porta"],
+  key:["Capil·lars limfàtics","Precol·lectors","Vasos col·lectors","Ganglis limfàtics","Troncs limfàtics","Conductes terminals","Angles venosos"]},
+ {id:5,name:"Làmines · vasos i conductes",tab:"Làmines: vasos",max:2,kind:"fig",note:"Tria una làmina. Toca un nom del banc i després la casella del número.",
+  plates:[{id:"cos",name:"Visió general",img:"cos",key:["Ganglis cervicals","Conducte limfàtic dret","Conducte toràcic","Cisterna del quil","Vasos limfàtics","Ganglis inguinals","Medul·la òssia vermella","Tim","Ganglis axil·lars","Melsa","Ganglis mesentèrics i para-aòrtics","Plaques de Peyer (GALT)","Ganglis poplitis"]},
+   {id:"tr",name:"Troncs limfàtics",img:"troncs",key:["Tronc jugular dret","Tronc subclavi dret","Angle venós dret","Tronc broncomediastínic dret","Vena cava superior","Troncs lumbars","Ganglis ilíacs","Tronc jugular esquerre","Tronc subclavi esquerre","Angle venós esquerre","Conducte toràcic","Aorta","Tronc intestinal","Cisterna del quil"]},
+   {id:"an",name:"On torna la limfa a la sang?",img:"angles",key:["V. jugular interna D","Ganglis cervicals","Conducte limfàtic dret","Angle venós dret","V. subclàvia D","Vena cava superior","V. jugular interna E","Ganglis supraclaviculars","Angle venós esquerre","V. subclàvia E","V. braquiocefàlica E","Arc aòrtic","Conducte toràcic"]},
+   {id:"ct",name:"Conducte toràcic",img:"conducte",key:["Conducte limfàtic dret","Angle venós esquerre","Conducte toràcic","Vena àzigos","Aorta descendent","Diafragma (hiat aòrtic)","Cisterna del quil","Troncs lumbars"]}]},
+ {id:6,name:"Dreta o esquerra?",tab:"Dreta o esquerra",max:.5,kind:"sense",note:"On va a parar la limfa de cada zona? Toca el conducte correcte.",
+  opts:["Conducte toràcic","Conducte limfàtic dret"],
+  qs:[["Cama esquerra",0],["Braç dret",1],["Meitat dreta del cap i del coll",1],["Intestí prim",0],["Pulmó esquerre",0],["Pulmó dret",1],["Braç esquerre",0],["Cama dreta",0],["Mama dreta",1],["Meitat esquerra del cap i del coll",0]]},
+ {id:7,name:"Làmines · grups ganglionars",tab:"Làmines: ganglis",max:2.5,kind:"fig",note:"Tria una làmina. Toca un nom del banc i després la casella del número.",
+  plates:[{id:"cc",name:"Cap i coll",img:"capcoll",key:["Occipitals","Retroauriculars","Preauriculars","Submandibulars","Submentonians","Cervicals profunds","Cervicals posteriors","Supraclaviculars"]},
+   {id:"mp",name:"Mapa regional",img:"mapa",key:["Axil·lars","Mediastínics","Para-aòrtics","Mesentèrics","Ilíacs","Inguinals","Poplitis"]},
+   {id:"ax",name:"Axil·lars",img:"axil",key:["Laterals (humerals)","Anteriors (pectorals)","Centrals","Apicals","Posteriors (subescapulars)","Vasos de la mama"]},
+   {id:"ma",name:"Mama",img:"mama",key:["Gangli sentinella","Ganglis axil·lars (nivells I–III)","Pectoral menor","Vena axil·lar","Ganglis supraclaviculars","Ganglis mamaris interns","Glàndula mamària"]},
+   {id:"md",name:"Mediastínics",img:"medi",key:["Paratraqueals","Traqueobronquials","Hiliars (broncopulmonars)","Mediastínics posteriors","Tràquea","Cor"]},
+   {id:"pa",name:"Para-aòrtics i mesentèrics",img:"paraao",key:["Para-aòrtics (lumbars)","Mesentèrics","Vasos quilífers","Cisterna del quil","Aorta abdominal","Vena cava inferior","A. mesentèrica superior"]},
+   {id:"il",name:"Ilíacs",img:"iliacs",key:["Ilíacs comuns","Ilíacs externs","Ilíacs interns","Para-aòrtics","Bufeta urinària","Lligament inguinal"]},
+   {id:"in",name:"Inguinals",img:"ingui",key:["Superficials horitzontals","Superficials verticals","Inguinals profunds","Lligament inguinal","V. safena major","A. i v. femorals"]},
+   {id:"po",name:"Poplitis",img:"popli",key:["Ganglis poplitis","Vasos limfàtics","V. poplítia","A. poplítia","V. safena menor","M. gastrocnemi","Isquiotibials"]}]},
+ {id:8,name:"Què drena cada grup?",tab:"Què drenen?",max:1,kind:"rel",note:"Toca un territori (A-J) i després la casella del grup ganglionar.",
+  left:["Axil·lars","Mediastínics","Para-aòrtics","Mesentèrics","Ilíacs interns","Inguinals superficials","Poplitis","Cervicals profunds","Supraclaviculars esquerres","Submandibulars"],
+  key:"DAEJGCIHFB",
+  right:["Pulmons, cor i esòfag.","Llavis, dents, genives i part anterior de la llengua.","Pell de sota el melic, natges, perineu, genitals externs i cama.","Braç, mama i paret toràcica.","Ronyons, suprarenals i gònades (testicles i ovaris).","Última estació abans de l'angle venós esquerre; un gangli dur aquí pot avisar d'un càncer abdominal.","Vísceres pelvianes: bufeta, recte, pròstata i úter.","Destí comú de tots els ganglis del cap i del coll, al llarg de la v. jugular interna.","Part lateral del peu i taló, que pugen amb la v. safena menor.","Intestí prim i gros; porten el quil."]},
+ {id:9,name:"Quin gangli reacciona?",tab:"Quin gangli?",max:.6,kind:"sense",note:"Cas pràctic: quin grup ganglionar augmentaria de mida en cada situació?",
+  opts:["Cervicals","Axil·lars","Mediastínics","Mesentèrics","Inguinals","Poplitis"],
+  qs:[["Amigdalitis amb febre: bonys dolorosos sota l'angle de la mandíbula.",0],["Ferida infectada al dit polze.",1],["Pneumònia: només es veuen en una TC del tòrax.",2],["Gastroenteritis en un infant amb dolor a la panxa.",3],["Picada infectada a la cuixa: un bony a l'engonal.",4],["Ferida al taló jugant a futbol: un bony darrere del genoll.",5]]}
+];
+const IMG=n=>"./img/"+n+".jpg";
+const nItems=e=>e.kind==="fig"?e.plates.reduce((s,p)=>s+p.key.length,0):e.kind==="order"?e.key.length:e.kind==="rel"?e.left.length:e.qs.length;
+EX.forEach(e=>e.per=e.max/nItems(e));
+const KEY="limfatic-repas-v1";
+let S={cur:0,a:{},sel:null,pl:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.a){S.a=s.a;S.pl=s.pl||{};S.cur=Math.min(s.cur||0,EX.length)}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({a:S.a,cur:S.cur,pl:S.pl}))}catch(e){}};
+const A=id=>(S.a[id]=S.a[id]||{});
+const r2=x=>Math.round(x*100)/100;
+const fmt=x=>r2(x).toLocaleString("ca-ES",{minimumFractionDigits:0,maximumFractionDigits:2});
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const plate=e=>e.plates[Math.min(S.pl[e.id]||0,e.plates.length-1)];
+
+function tally(e){
+  const a=A(e.id);let c=0,w=0,n=0;const wrong=[];
+  const chk=(have,want,label,show)=>{n++;if(have==null||have==="")return;if(have===want)c++;else{w++;wrong.push(label+" → "+show)}};
+  if(e.kind==="test")e.qs.forEach((q,i)=>chk(a[i],q[2],(i+1)+". "+q[0],q[1][q[2]]));
+  if(e.kind==="vf")e.qs.forEach((q,i)=>chk(a[i],q[1],L[i]+") "+q[0],q[1]==="V"?"Vertader":"Fals"));
+  if(e.kind==="match")e.qs.forEach((q,i)=>chk(a[i],q[1],q[0],q[1]));
+  if(e.kind==="order")e.key.forEach((k,i)=>chk(a[i],k,"Pas "+(i+1),k));
+  if(e.kind==="rel")e.left.forEach((q,i)=>chk(a[i],e.key[i],q,e.right["ABCDEFGHIJ".indexOf(e.key[i])]));
+  if(e.kind==="fig")e.plates.forEach(p=>p.key.forEach((k,i)=>chk(a[p.id+":"+i],k,p.name+" · número "+(i+1),k)));
+  if(e.kind==="sense")e.qs.forEach((q,i)=>chk(a[i],q[1],q[0],e.opts[q[1]]));
+  return {c,w,n,wrong};
+}
+function score(e){const t=tally(e);return e.kind==="vf"?r2(Math.max(0,(t.c-t.w)*e.per)):r2(t.c*e.per)}
+function sums(){let tot=0,c=0,w=0;EX.forEach(e=>{tot+=score(e);const t=tally(e);c+=t.c;w+=t.w});return {tot:r2(tot),c,w}}
+function totals(){
+  const s=sums();
+  document.getElementById("tot").innerHTML=fmt(s.tot)+"<small>/10</small>";
+  document.getElementById("hits").textContent=s.c+(s.c===1?" encert":" encerts");
+  document.getElementById("miss").textContent=s.w+(s.w===1?" error":" errors");
+  EX.forEach(e=>{const sc=score(e);const t=document.getElementById("tb"+e.id);
+    if(t){t.querySelector("span").textContent=fmt(sc)+" / "+fmt(e.max);t.classList.toggle("full",sc>=e.max-1e-6)}
+    const p=document.getElementById("pt"+e.id);if(p)p.innerHTML=fmt(sc)+" <small>/ "+fmt(e.max)+"</small>";
+    const b=document.getElementById("bar"+e.id);if(b)b.style.width=Math.min(100,sc/e.max*100)+"%"});
+  save();
+}
+function tabs(){
+  document.getElementById("tabs").innerHTML=EX.map((e,i)=>`<button class="tab" role="tab" id="tb${e.id}" aria-selected="${i===S.cur}" data-go="${i}"><b>${e.id}. ${esc(e.tab||e.name)}</b><span></span></button>`).join("")+
+    `<button class="tab" role="tab" aria-selected="${S.cur===EX.length}" data-go="${EX.length}"><b>Nota final</b><span>resultat</span></button>`;
+}
+function head(e){
+  return `<div class="exh"><div><h2><span class="tag">${e.id}</span>${esc(e.name)}</h2><p>${esc(e.note)}</p>
+    <div class="tools"><button class="btn ghost" data-sol="${e.id}">Mostra la solució</button><button class="btn ghost" data-clr="${e.id}">Esborra l'exercici</button></div></div>
+    <div><div class="pts" id="pt${e.id}"></div><div class="bar"><i id="bar${e.id}"></i></div></div></div>`;
+}
+function bank(list,used,h){return `<div class="bank"><div class="h">${h||"Banc de termes · toca'n un i després la casella"}</div><div class="chips">${list.map(t=>`<button class="chip ${used.includes(t)?"used":""} ${S.sel===t?"sel":""}" data-chip="${esc(t)}" aria-pressed="${S.sel===t}">${esc(t)}</button>`).join("")}</div></div>`}
+function slot(i,v,k,lab){const cl=v?(v===k?"ok":"ko"):(S.sel?"armed":"");return `<button class="slot ${v?"fill":""} ${cl}" data-slot="${esc(i)}" aria-label="Casella ${esc(lab||i)}">${v?esc(v):"·"}</button>`}
+const alpha=l=>[...l].sort((x,y)=>x.localeCompare(y,"ca"));
+function body(e){
+  const a=A(e.id);
+  if(e.kind==="test")return e.qs.map((q,i)=>`<div class="q"><div class="t">${i+1}. ${esc(q[0])}</div>${q[3]?`<div class="qimg"><img src="${IMG(q[3])}" alt="" loading="lazy"></div>`:""}<div class="opts">${q[1].map((o,j)=>{
+    const p=a[i]===j,cl=a[i]==null?"":p?(j===q[2]?"ok":"ko"):(j===q[2]?"hint":"");
+    return `<button class="opt ${cl}" data-t="${i},${j}"><b>${"abcd"[j]})</b>${esc(o)}</button>`}).join("")}</div></div>`).join("");
+  if(e.kind==="vf")return `<div class="cols2">${e.qs.map((q,i)=>`<div class="vf"><span class="lt">${L[i]})</span><span>${esc(q[0])}</span><span class="bb">${["V","F"].map(v=>{
+    const cl=a[i]===v?(v===q[1]?"ok":"ko"):"";return `<button class="${cl}" data-vf="${i},${v}" aria-label="${v} per a ${L[i]}">${v}</button>`}).join("")}</span></div>`).join("")}</div>`;
+  if(e.kind==="match"){const used=Object.values(a);
+    return bank(e.bank,used)+e.qs.map((q,i)=>`<div class="row"><span class="lt">${L[i]})</span><span>${esc(q[0])}</span>${slot(i,a[i],q[1])}</div>`).join("")}
+  if(e.kind==="order"){const used=Object.values(a);
+    return bank(e.bank,used)+`<div class="steps">${e.key.map((k,i)=>`<div class="step"><span class="num">${i+1}</span>${slot(i,a[i],k,"pas "+(i+1))}</div>`).join("")}</div>
+      <p class="muted">Pista: la limfa sempre passa per almenys un gangli abans de tornar a la sang.</p>`}
+  if(e.kind==="rel"){const used=Object.values(a);
+    return `<div class="rel"><div>${e.left.map((p,i)=>`<div class="prow"><b>${i+1}. ${esc(p)}</b>${slot(i,a[i],e.key[i])}</div>`).join("")}</div>
+      <div class="desc">${e.right.map((d,j)=>{const k="ABCDEFGHIJ"[j];return `<button class="dchip ${used.includes(k)?"used":""} ${S.sel===k?"sel":""}" data-chip="${k}"><b>${k}</b>${esc(d)}</button>`}).join("")}</div></div>`}
+  if(e.kind==="fig"){const p=plate(e);const used=Object.keys(a).filter(k=>k.startsWith(p.id+":")).map(k=>a[k]);
+    const sub=`<div class="plates no-print">${e.plates.map((q,i)=>{const done=q.key.filter((k,j)=>a[q.id+":"+j]===k).length;
+      return `<button class="pl ${q===p?"on":""} ${done===q.key.length?"full":""}" data-pl="${i}"><b>${esc(q.name)}</b><span>${done} / ${q.key.length}</span></button>`}).join("")}</div>`;
+    return sub+bank(alpha(p.key),used,"Banc de termes · "+esc(p.name))+`<div class="figx"><div class="plate"><img src="${IMG(p.img)}" alt="Làmina numerada: ${esc(p.name)}"></div><div>${p.key.map((k,i)=>`<div class="lab"><span class="num">${i+1}</span>${slot(p.id+":"+i,a[p.id+":"+i],k,"número "+(i+1))}</div>`).join("")}</div></div>`}
+  if(e.kind==="sense")return (e.img?`<div class="figside"><div class="plate"><img src="${IMG(e.img)}" alt="Territoris de drenatge: dreta del pacient en blau, esquerra en verd"></div><div>`:"<div>")+e.qs.map((q,i)=>`<div class="sense"><b>${L[i]}) ${esc(q[0])}</b><span class="bb">${e.opts.map((o,j)=>{
+    const cl=a[i]===j?(j===q[1]?"ok":"ko"):"";return `<button class="${cl}" data-se="${i},${j}">${esc(o)}</button>`}).join("")}</span></div>`).join("")+(e.img?"</div></div>":"</div>");
+}
+function qual(n){return n<5?"Insuficient":n<6?"Suficient":n<7?"Bé":n<9?"Notable":"Excel·lent"}
+function final(){
+  const s=sums();const pend=[];const rev=[];
+  EX.forEach(e=>{const t=tally(e);t.wrong.forEach(w=>rev.push({e:e.id,w}));const un=t.n-t.c-t.w;if(un)pend.push(e.id+". "+e.name+" ("+un+" sense respondre)")});
+  const pct=s.tot/10,R=54,C=2*Math.PI*R;
+  return `<div class="exh"><div><h2><span class="tag">★</span>Nota final</h2><p>Resultat del repàs del sistema limfàtic.</p>
+    <div class="tools"><button class="btn ghost" data-print="1">Imprimeix o desa en PDF</button><button class="btn" data-reset="1">Nou intent</button></div></div></div>
+    <div class="final">
+      <div class="medal"><div class="big">${fmt(s.tot)}<small>/10</small></div><div class="q">${qual(s.tot)}</div>
+        <svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="${R}" fill="none" stroke="#3d3080" stroke-width="12"/><circle cx="60" cy="60" r="${R}" fill="none" stroke="#ffd86b" stroke-width="12" stroke-linecap="round" stroke-dasharray="${(C*pct).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 60 60)"/><text x="60" y="66" text-anchor="middle" font-family="Big Shoulders Display, sans-serif" font-weight="900" font-size="22" fill="#f4f1ff">${Math.round(pct*100)} %</text></svg>
+        <p>${s.c} encerts · ${s.w} errors</p></div>
+      <div><div class="brk">${EX.map(e=>{const sc=score(e);return `<div class="br"><span class="nm">${e.id}. ${esc(e.name)}</span><span class="tr"><i style="width:${Math.min(100,sc/e.max*100)}%"></i></span><span class="v">${fmt(sc)} / ${fmt(e.max)}</span></div>`}).join("")}</div>
+        ${pend.length?`<div class="warn"><b>Encara queda per fer:</b> ${pend.map(esc).join(" · ")}</div>`:""}
+      </div>
+    </div>
+    ${rev.length?`<div class="review"><h3>Per repassar</h3><ul>${rev.map(r=>`<li><b>Ex. ${r.e}</b> · ${esc(r.w)}</li>`).join("")}</ul></div>`:`<p class="review muted">Cap error. Molt bona feina!</p>`}`;
+}
+function nav(){return `<div class="nav no-print"><button class="btn ghost" data-go="${Math.max(0,S.cur-1)}" ${S.cur===0?"disabled":""}>← Anterior</button>${S.cur<EX.length?`<button class="btn ink" data-go="${S.cur+1}">${S.cur===EX.length-1?"Veure la nota final":"Següent"} →</button>`:""}</div>`}
+function render(){
+  tabs();const m=document.getElementById("main");
+  m.innerHTML=(S.cur>=EX.length?final():head(EX[S.cur])+body(EX[S.cur]))+nav();
+  totals();setHH();
+}
+function setHH(){const h=document.querySelector("header");if(h)document.documentElement.style.setProperty("--hh",(h.offsetHeight+8)+"px")}
+function solve(e){
+  if(e.kind==="fig"){const p=plate(e);const a=A(e.id);p.key.forEach((k,i)=>a[p.id+":"+i]=k);return}
+  const a=S.a[e.id]={};
+  if(e.kind==="test")e.qs.forEach((q,i)=>a[i]=q[2]);
+  if(e.kind==="vf"||e.kind==="match")e.qs.forEach((q,i)=>a[i]=q[1]);
+  if(e.kind==="order")e.key.forEach((k,i)=>a[i]=k);
+  if(e.kind==="rel")e.left.forEach((q,i)=>a[i]=e.key[i]);
+  if(e.kind==="sense")e.qs.forEach((q,i)=>a[i]=q[1]);
+}
+function clear(e){
+  if(e.kind==="fig"){const p=plate(e);const a=A(e.id);Object.keys(a).forEach(k=>{if(k.startsWith(p.id+":"))delete a[k]});return}
+  S.a[e.id]={};
+}
+let armedReset=false;
+document.addEventListener("click",ev=>{
+  const b=ev.target.closest("button");if(!b||b.disabled)return;const d=b.dataset;const e=EX[S.cur];
+  if(b.id==="fin"){S.cur=EX.length;S.sel=null;render();window.scrollTo({top:0});return}
+  if(d.go!=null){S.cur=+d.go;S.sel=null;render();window.scrollTo({top:0});return}
+  if(d.print){window.print();return}
+  if(d.fs){toggleFS();return}
+  if(d.reset){if(!armedReset){armedReset=true;b.textContent="Segur? Toca de nou";setTimeout(()=>{armedReset=false;if(b.isConnected)b.textContent="Nou intent"},3000);return}
+    armedReset=false;S={cur:0,a:{},sel:null,pl:{}};render();window.scrollTo({top:0});return}
+  if(!e)return;
+  if(d.t){const[i,j]=d.t.split(",").map(Number);const a=A(e.id);a[i]=a[i]===j?null:j}
+  else if(d.vf){const[i,v]=d.vf.split(",");const a=A(e.id);a[i]=a[i]===v?null:v}
+  else if(d.se){const[i,j]=d.se.split(",").map(Number);const a=A(e.id);a[i]=a[i]===j?null:j}
+  else if(d.pl!=null){S.pl[e.id]=+d.pl;S.sel=null}
+  else if(d.chip!=null){S.sel=S.sel===d.chip?null:d.chip}
+  else if(d.slot!=null){const a=A(e.id),i=d.slot;const pre=e.kind==="fig"?i.split(":")[0]+":":null;
+    if(S.sel){for(const k in a)if(a[k]===S.sel&&(!pre||k.startsWith(pre)))delete a[k];a[i]=S.sel;S.sel=null}else if(a[i]!=null)delete a[i]}
+  else if(d.sol){solve(e)}
+  else if(d.clr){clear(e);S.sel=null}
+  else return;
+  const y=window.scrollY;render();window.scrollTo({top:y});
+});
+window.addEventListener("resize",setHH);
+const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+const fsOK=document.fullscreenEnabled||document.webkitFullscreenEnabled;
+function toggleFS(){
+  try{
+    if(fsEl()){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}
+    else{const r=document.documentElement;const p=(r.requestFullscreen||r.webkitRequestFullscreen).call(r);if(p&&p.catch)p.catch(()=>{})}
+  }catch(e){}
+}
+function fsSync(){const on=!!fsEl();document.documentElement.classList.toggle("is-fs",on);
+  const b=document.getElementById("fs");if(b){b.querySelector(".fsl").textContent=on?"Surt":"Pantalla completa";b.setAttribute("aria-label",on?"Surt de la pantalla completa":"Pantalla completa");b.title=b.getAttribute("aria-label")}
+  setTimeout(setHH,150)}
+document.addEventListener("fullscreenchange",fsSync);document.addEventListener("webkitfullscreenchange",fsSync);
+if(!fsOK){const b=document.getElementById("fs");if(b)b.hidden=true}
+document.addEventListener("keydown",ev=>{if((ev.key==="f"||ev.key==="F")&&!ev.ctrlKey&&!ev.metaKey&&!ev.altKey&&!/INPUT|TEXTAREA/.test(ev.target.tagName))toggleFS()});
+render();
+}
+</script>
+</body>
+</html>
